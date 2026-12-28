@@ -4,146 +4,529 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WolfLyfe Services | AI-Powered Digital Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --royal-purple: #6B3FA0;
     --ruby-red: #C41E3A;
-    --black: #0D0D0D;
-    --card: #1A1025;
+    --black: #0A0A0F;
+    --card: rgba(26, 16, 37, 0.6);
     --text: #E8E0F0;
     --muted: #9B8FAB;
-    --purple-glow: rgba(107, 63, 160, 0.3);
+    --purple-glow: rgba(107, 63, 160, 0.4);
+    --red-glow: rgba(196, 30, 58, 0.3);
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
   }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--black); color: var(--text); line-height: 1.6; }
-  
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--black);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BACKGROUND */
+  .bg-grid {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      radial-gradient(circle at 20% 50%, var(--purple-glow) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, var(--red-glow) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, var(--purple-glow) 0%, transparent 50%);
+    z-index: -2;
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .bg-lines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      linear-gradient(var(--glass-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -1;
+    opacity: 0.4;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 2rem;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.3rem; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--royal-purple); }
+
   /* HERO */
-  .hero { text-align: center; padding: 5rem 2rem 3rem; background: linear-gradient(135deg, #0D0D0D 0%, #1A1025 50%, #2A0A1E 100%); border-bottom: 3px solid var(--royal-purple); }
-  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: .5rem; letter-spacing: 2px; }
-  .hero p { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 1.1rem; }
-  
-  /* SERVICES GRID */
-  .services { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
-  .card { background: var(--card); border: 1px solid var(--royal-purple); border-radius: 12px; padding: 2rem; transition: border-color .3s, transform .2s, box-shadow .3s; }
-  .card:hover { border-color: var(--ruby-red); transform: translateY(-4px); box-shadow: 0 8px 30px var(--purple-glow); }
-  .card .icon { font-size: 2.4rem; margin-bottom: .8rem; }
-  .card h2 { color: var(--royal-purple); margin-bottom: .6rem; font-size: 1.3rem; }
-  .card h2:hover { color: var(--ruby-red); }
-  .card p { color: var(--muted); font-size: .95rem; margin-bottom: 1rem; }
-  .card .price { font-size: 1.5rem; font-weight: 700; color: #fff; }
-  .card .price span { font-size: .85rem; color: var(--muted); font-weight: 400; }
-  .card ul { list-style: none; margin: 1rem 0; padding: 0; }
-  .card ul li { padding: .3rem 0; color: var(--muted); font-size: .9rem; }
-  .card ul li::before { content: "✦ "; color: var(--ruby-red); }
-  
-  /* CTA */
-  .cta { text-align: center; padding: 3rem 1.5rem 4rem; }
-  .cta h2 { font-size: 1.8rem; margin-bottom: .5rem; color: var(--royal-purple); }
-  .cta p { color: var(--muted); margin-bottom: 2rem; }
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 8rem 2rem 4rem; position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block; padding: 0.5rem 1.2rem;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 50px; font-size: 0.8rem; color: var(--royal-purple);
+    font-weight: 600; letter-spacing: 1px; margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease-out;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red), #E879A0);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero p {
+    max-width: 650px; font-size: 1.2rem; color: var(--muted);
+    margin-bottom: 3rem; font-weight: 300;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+  }
+
+  .btn-primary {
+    padding: 1rem 2.5rem; background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red));
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem;
+    border-radius: 12px; transition: all 0.3s;
+    box-shadow: 0 4px 25px var(--purple-glow);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px var(--purple-glow);
+  }
+
+  .btn-secondary {
+    padding: 1rem 2.5rem; background: var(--glass);
+    border: 1px solid var(--glass-border); color: var(--text);
+    text-decoration: none; font-weight: 600; font-size: 1rem;
+    border-radius: 12px; transition: all 0.3s;
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--royal-purple);
+  }
+
+  /* STATS BAR */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; max-width: 900px; margin: 0 auto;
+    padding: 4rem 2rem; text-align: center;
+  }
+
+  .stat-item h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-item p { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    text-align: center; padding: 6rem 2rem 3rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .section-header p {
+    color: var(--muted); max-width: 600px; margin: 0 auto;
+    font-size: 1.1rem;
+  }
+
+  /* SERVICES */
+  .services {
+    max-width: 1200px; margin: 0 auto; padding: 0 2rem 6rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative; overflow: hidden;
+  }
+
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .card:hover::before { transform: scaleX(1); }
+
+  .card:hover {
+    border-color: var(--royal-purple);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(107, 63, 160, 0.2);
+  }
+
+  .card-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin-bottom: 1.5rem;
+  }
+
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 0.8rem;
+    color: #fff;
+  }
+
+  .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+  .card-features { list-style: none; margin-bottom: 2rem; }
+  .card-features li {
+    padding: 0.5rem 0; color: var(--muted); font-size: 0.9rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .card-features li::before {
+    content: '◆'; color: var(--ruby-red); font-size: 0.7rem;
+  }
+
+  .card-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem; font-weight: 800; color: #fff;
+    padding-top: 1.5rem; border-top: 1px solid var(--glass-border);
+  }
+
+  .card-price span {
+    font-size: 0.85rem; color: var(--muted); font-weight: 400;
+    display: block; margin-top: 0.3rem;
+  }
+
+  /* HOW IT WORKS */
+  .process {
+    max-width: 1000px; margin: 0 auto; padding: 0 2rem 6rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem; text-align: center;
+  }
+
+  .step { position: relative; }
+
+  .step-number {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800; font-size: 1.2rem; color: #fff;
+    margin: 0 auto 1.5rem;
+  }
+
+  .step h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem;
+  }
+
+  .step p { color: var(--muted); font-size: 0.95rem; }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center; padding: 6rem 2rem;
+    background: linear-gradient(180deg, transparent, rgba(107, 63, 160, 0.1), transparent);
+  }
+
+  .cta-section h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .cta-section > p {
+    color: var(--muted); font-size: 1.1rem; margin-bottom: 3rem;
+    max-width: 500px; margin-left: auto; margin-right: auto;
+  }
+
+  .cashapp-box {
+    display: inline-flex; flex-direction: column; align-items: center;
+    gap: 1.5rem; background: var(--card); backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); border-radius: 20px;
+    padding: 2.5rem 3rem;
+  }
+
   .cashapp-btn {
-    display: inline-block; padding: 1rem 2.5rem; background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red)); color: #fff;
-    text-decoration: none; font-weight: 700; font-size: 1.1rem; border-radius: 8px;
-    transition: transform .2s, box-shadow .3s;
+    padding: 1.2rem 3rem;
+    background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red));
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem;
+    border-radius: 12px; transition: all 0.3s;
+    box-shadow: 0 4px 25px var(--purple-glow);
   }
-  .cashapp-btn:hover { transform: scale(1.05); box-shadow: 0 4px 20px var(--purple-glow); }
+  .cashapp-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px var(--purple-glow);
+  }
+
   .cashapp-copy {
-    margin-top: 1.2rem; display: inline-flex; align-items: center; gap: .8rem;
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center;
   }
+
   .cashapp-id-display {
-    color: var(--muted); font-size: 1rem; background: var(--card); padding: .5rem 1rem;
-    border-radius: 6px; border: 1px solid #333; font-family: monospace; letter-spacing: 1px;
+    color: var(--muted); font-size: 1.1rem;
+    background: rgba(0, 0, 0, 0.4); padding: 0.7rem 1.5rem;
+    border-radius: 8px; border: 1px solid var(--glass-border);
+    font-family: 'Space Grotesk', monospace; letter-spacing: 1.5px;
+    font-weight: 600;
   }
+
   .copy-btn {
-    background: transparent; border: 1px solid var(--royal-purple); color: var(--royal-purple);
-    padding: .5rem 1rem; border-radius: 6px; cursor: pointer; font-size: .9rem;
-    transition: background .3s, color .3s;
+    background: transparent; border: 1px solid var(--royal-purple);
+    color: var(--royal-purple); padding: 0.7rem 1.5rem;
+    border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+    font-weight: 600; transition: all 0.3s;
   }
   .copy-btn:hover { background: var(--royal-purple); color: #fff; }
   .copy-btn.copied { border-color: var(--ruby-red); color: var(--ruby-red); }
-  
+
   /* FOOTER */
-  footer { text-align: center; padding: 2rem; border-top: 1px solid var(--royal-purple); color: var(--muted); font-size: .85rem; }
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--glass-border);
+    color: var(--muted); font-size: 0.85rem;
+  }
+
+  footer .footer-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.8rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero p { font-size: 1rem; }
+    .services { grid-template-columns: 1fr; }
+    .process { grid-template-columns: 1fr; gap: 2rem; }
+    .cashapp-box { padding: 2rem; }
+  }
 </style>
 </head>
 <body>
 
+<div class="bg-grid"></div>
+<div class="bg-lines"></div>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-logo">WOLFLYFE</div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#process">How It Works</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
 <section class="hero">
-  <h1>WOLFLYFE SERVICES</h1>
-  <p>AI-powered digital solutions — fast, precise, and built to scale. From images to insights, we deliver what moves your business forward.</p>
+  <div class="hero-badge">✦ AI-POWERED • DELIVERED FAST</div>
+  <h1>Digital Solutions<br><span class="gradient-text">Built to Scale</span></h1>
+  <p>From stunning visuals to sharp copy and deep research — we deliver the assets that move your business forward. No fluff, just results.</p>
+  <div class="hero-cta">
+    <a href="#services" class="btn-primary">View Services</a>
+    <a href="#contact" class="btn-secondary">Get in Touch</a>
+  </div>
 </section>
 
-<section class="services">
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat-item">
+    <h3>24h</h3>
+    <p>Turnaround Time</p>
+  </div>
+  <div class="stat-item">
+    <h3>100%</h3>
+    <p>AI-Powered Delivery</p>
+  </div>
+  <div class="stat-item">
+    <h3>4</h3>
+    <p>Core Services</p>
+  </div>
+</div>
 
-  <!-- AI IMAGE GENERATION -->
-  <div class="card">
-    <div class="icon">🎨</div>
-    <h2>AI Image Generation</h2>
-    <p>Custom images generated on-demand — portraits, product mockups, social media graphics, concept art, and more.</p>
-    <ul>
+<!-- SERVICES -->
+<div class="section-header reveal">
+  <h2>What We Deliver</h2>
+  <p>Precision-crafted digital assets, priced to move and built to perform.</p>
+</div>
+
+<section class="services" id="services">
+
+  <div class="card reveal">
+    <div class="card-icon">🎨</div>
+    <h3>AI Image Generation</h3>
+    <p>Custom visuals generated on-demand — portraits, product mockups, social graphics, concept art, and campaign imagery.</p>
+    <ul class="card-features">
       <li>Custom portraits & character art</li>
       <li>Product & e-commerce mockups</li>
       <li>Social media visuals</li>
       <li>Batch orders available</li>
     </ul>
-    <div class="price">$12 <span>/ image · $45 / 5-pack</span></div>
+    <div class="card-price">$12<span>/ image · $45 / 5-pack</span></div>
   </div>
 
-  <!-- COPYWRITING -->
-  <div class="card">
-    <div class="icon">✍️</div>
-    <h2>Copywriting & Content</h2>
-    <p>Sharp, conversion-focused writing that sells. Blog posts, landing pages, product descriptions, email sequences — all on brand.</p>
-    <ul>
+  <div class="card reveal">
+    <div class="card-icon">✍️</div>
+    <h3>Copywriting & Content</h3>
+    <p>Sharp, conversion-focused writing that sells. Blog posts, landing pages, product descriptions, and email sequences — all on brand.</p>
+    <ul class="card-features">
       <li>Blog posts & articles</li>
       <li>Landing page copy</li>
       <li>Product descriptions</li>
       <li>Email sequences</li>
     </ul>
-    <div class="price">$35 <span>/ piece · $120 / 5-piece pack</span></div>
+    <div class="card-price">$35<span>/ piece · $120 / 5-piece pack</span></div>
   </div>
 
-  <!-- RESEARCH REPORTS -->
-  <div class="card">
-    <div class="icon">📊</div>
-    <h2>Research Reports</h2>
+  <div class="card reveal">
+    <div class="card-icon">📊</div>
+    <h3>Research Reports</h3>
     <p>Deep-dive market research, competitor analysis, and niche scouting. Actionable intelligence delivered clean and fast.</p>
-    <ul>
+    <ul class="card-features">
       <li>Market & niche analysis</li>
       <li>Competitor breakdowns</li>
       <li>Pricing intelligence</li>
       <li>Trend reports</li>
     </ul>
-    <div class="price">$65 <span>/ report · $180 / 3-report pack</span></div>
+    <div class="card-price">$65<span>/ report · $180 / 3-report pack</span></div>
   </div>
 
-  <!-- CUSTOM WEB TOOLS -->
-  <div class="card">
-    <div class="icon">⚙️</div>
-    <h2>Custom Web Tools</h2>
+  <div class="card reveal">
+    <div class="card-icon">⚙️</div>
+    <h3>Custom Web Tools</h3>
     <p>Lightweight calculators, dashboards, and micro-apps built to solve your exact problem. No bloat, just function.</p>
-    <ul>
+    <ul class="card-features">
       <li>Calculators & converters</li>
       <li>Interactive dashboards</li>
       <li>Micro-apps & utilities</li>
       <li>Custom integrations</li>
     </ul>
-    <div class="price">$250 <span>/ tool</span></div>
+    <div class="card-price">$250<span>/ tool</span></div>
   </div>
 
 </section>
 
-<section class="cta">
-  <h2>Ready to Get Started?</h2>
-  <p>Send your order details via Cash App — tell us what you need and we'll deliver.</p>
-  <a href="https://cash.app/$wolflyfe84" class="cashapp-btn" target="_blank">Pay via Cash App →</a>
-  <div class="cashapp-copy">
-    <span class="cashapp-id-display" id="cashappId">$wolflyfe84</span>
-    <button class="copy-btn" id="copyBtn" onclick="copyCashApp()">📋 Copy ID</button>
+<!-- HOW IT WORKS -->
+<div class="section-header reveal">
+  <h2>How It Works</h2>
+  <p>Three steps. Simple as that.</p>
+</div>
+
+<section class="process" id="process">
+  <div class="step reveal">
+    <div class="step-number">1</div>
+    <h3>Tell Us What You Need</h3>
+    <p>Send your brief via Cash App or email — describe the asset, the style, and the deadline.</p>
+  </div>
+  <div class="step reveal">
+    <div class="step-number">2</div>
+    <h3>We Build It</h3>
+    <p>Our AI pipeline crafts your deliverable with precision. You'll get a preview before final delivery.</p>
+  </div>
+  <div class="step reveal">
+    <div class="step-number">3</div>
+    <h3>Receive & Deploy</h3>
+    <p>Get your files in your preferred format, ready to use. Revisions included within 48 hours.</p>
   </div>
 </section>
 
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="reveal">
+    <h2>Ready to Get Started?</h2>
+    <p>Send your order details via Cash App — tell us what you need and we'll deliver.</p>
+    <div class="cashapp-box">
+      <a href="https://cash.app/$wolflyfe84" class="cashapp-btn" target="_blank">Pay via Cash App →</a>
+      <div class="cashapp-copy">
+        <span class="cashapp-id-display" id="cashappId">$wolflyfe84</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyCashApp()">📋 Copy ID</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  &copy; 2026 WolfLyfe Services. All rights reserved.
+  <div class="footer-brand">WOLFLYFE SERVICES</div>
+  <p>© 2026 WolfLyfe Services. All rights reserved.</p>
 </footer>
 
 <script>
@@ -158,7 +541,6 @@ function copyCashApp() {
       btn.classList.remove('copied');
     }, 2000);
   }).catch(() => {
-    // Fallback for older browsers
     const range = document.createRange();
     range.selectNode(document.getElementById('cashappId'));
     window.getSelection().addRange(range);
@@ -173,6 +555,17 @@ function copyCashApp() {
     }, 2000);
   });
 }
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 </script>
 
 </body>
