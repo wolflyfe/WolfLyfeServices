@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craft Pricing Calculator: What to Charge for Handmade | WolfLyfe</title>
+<meta name="description" content="Free craft pricing calculator. Enter materials, time, overhead, profit and selling fees to see what to charge for handmade items. No sign-up.">
+<link rel="canonical" href="https://wolflyfe.github.io/WolfLyfeServices/tools/craft-pricing-calculator.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Craft Pricing Calculator: What to Charge for Handmade | WolfLyfe"><meta property="og:description" content="Free craft pricing calculator. Enter materials, time, overhead, profit and selling fees to see what to charge for handmade items. No sign-up.">
+<meta property="og:url" content="https://wolflyfe.github.io/WolfLyfeServices/tools/craft-pricing-calculator.html"><meta property="og:image" content="https://wolflyfe.github.io/WolfLyfeServices/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%236B3FA0'/><text x='16' y='23' font-size='19' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>W</text></svg>">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Craft pricing calculator", "url": "https://wolflyfe.github.io/WolfLyfeServices/tools/craft-pricing-calculator.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}, "provider": {"@type": "Organization", "name": "WolfLyfe Services", "url": "https://wolflyfe.github.io/WolfLyfeServices/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --royal-purple: #6B3FA0;
+    --ruby-red: #C41E3A;
+    --black: #0A0A0F;
+    --card: rgba(26, 16, 37, 0.6);
+    --text: #E8E0F0;
+    --muted: #9B8FAB;
+    --purple-glow: rgba(107, 63, 160, 0.4);
+    --red-glow: rgba(196, 30, 58, 0.3);
+    --glass: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--black);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ANIMATED BACKGROUND */
+  .bg-grid {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      radial-gradient(circle at 20% 50%, var(--purple-glow) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, var(--red-glow) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, var(--purple-glow) 0%, transparent 50%);
+    z-index: -2;
+    animation: bgPulse 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    0% { opacity: 0.6; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .bg-lines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image:
+      linear-gradient(var(--glass-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: -1;
+    opacity: 0.4;
+  }
+
+  /* NAVIGATION */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.2rem 2rem;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1.3rem; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.9rem;
+    font-weight: 500; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--royal-purple); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; align-items: center; text-align: center;
+    padding: 8rem 2rem 4rem; position: relative;
+  }
+
+  .hero-badge {
+    display: inline-block; padding: 0.5rem 1.2rem;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    border-radius: 50px; font-size: 0.8rem; color: var(--royal-purple);
+    font-weight: 600; letter-spacing: 1px; margin-bottom: 2rem;
+    animation: fadeInDown 0.8s ease-out;
+  }
+
+  .hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    font-weight: 900; line-height: 1.1;
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+  }
+
+  .hero h1 .gradient-text {
+    background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red), #E879A0);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradientShift 4s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .hero p {
+    max-width: 650px; font-size: 1.2rem; color: var(--muted);
+    margin-bottom: 3rem; font-weight: 300;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+  }
+
+  .btn-primary {
+    padding: 1rem 2.5rem; background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red));
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 1rem;
+    border-radius: 12px; transition: all 0.3s;
+    box-shadow: 0 4px 25px var(--purple-glow);
+  }
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px var(--purple-glow);
+  }
+
+  .btn-secondary {
+    padding: 1rem 2.5rem; background: var(--glass);
+    border: 1px solid var(--glass-border); color: var(--text);
+    text-decoration: none; font-weight: 600; font-size: 1rem;
+    border-radius: 12px; transition: all 0.3s;
+  }
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--royal-purple);
+  }
+
+  /* STATS BAR */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; max-width: 900px; margin: 0 auto;
+    padding: 4rem 2rem; text-align: center;
+  }
+
+  .stat-item h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem; font-weight: 800;
+    background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.3rem;
+  }
+
+  .stat-item p { color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+
+  /* SECTION HEADERS */
+  .section-header {
+    text-align: center; padding: 6rem 2rem 3rem;
+  }
+
+  .section-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .section-header p {
+    color: var(--muted); max-width: 600px; margin: 0 auto;
+    font-size: 1.1rem;
+  }
+
+  /* SERVICES */
+  .services {
+    max-width: 1200px; margin: 0 auto; padding: 0 2rem 6rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px; padding: 2.5rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative; overflow: hidden;
+  }
+
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+
+  .card:hover::before { transform: scaleX(1); }
+
+  .card:hover {
+    border-color: var(--royal-purple);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(107, 63, 160, 0.2);
+  }
+
+  .card-icon {
+    width: 60px; height: 60px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin-bottom: 1.5rem;
+  }
+
+  .card h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.4rem; font-weight: 700; margin-bottom: 0.8rem;
+    color: #fff;
+  }
+
+  .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+  .card-features { list-style: none; margin-bottom: 2rem; }
+  .card-features li {
+    padding: 0.5rem 0; color: var(--muted); font-size: 0.9rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .card-features li::before {
+    content: '◆'; color: var(--ruby-red); font-size: 0.7rem;
+  }
+
+  .card-price {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.8rem; font-weight: 800; color: #fff;
+    padding-top: 1.5rem; border-top: 1px solid var(--glass-border);
+  }
+
+  .card-price span {
+    font-size: 0.85rem; color: var(--muted); font-weight: 400;
+    display: block; margin-top: 0.3rem;
+  }
+
+  /* HOW IT WORKS */
+  .process {
+    max-width: 1000px; margin: 0 auto; padding: 0 2rem 6rem;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem; text-align: center;
+  }
+
+  .step { position: relative; }
+
+  .step-number {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 800; font-size: 1.2rem; color: #fff;
+    margin: 0 auto 1.5rem;
+  }
+
+  .step h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem;
+  }
+
+  .step p { color: var(--muted); font-size: 0.95rem; }
+
+  /* CTA SECTION */
+  .cta-section {
+    text-align: center; padding: 6rem 2rem;
+    background: linear-gradient(180deg, transparent, rgba(107, 63, 160, 0.1), transparent);
+  }
+
+  .cta-section h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .cta-section > p {
+    color: var(--muted); font-size: 1.1rem; margin-bottom: 3rem;
+    max-width: 500px; margin-left: auto; margin-right: auto;
+  }
+
+  .cashapp-box {
+    display: inline-flex; flex-direction: column; align-items: center;
+    gap: 1.5rem; background: var(--card); backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border); border-radius: 20px;
+    padding: 2.5rem 3rem;
+  }
+
+  .cashapp-btn {
+    padding: 1.2rem 3rem;
+    background: linear-gradient(135deg, var(--royal-purple), var(--ruby-red));
+    color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem;
+    border-radius: 12px; transition: all 0.3s;
+    box-shadow: 0 4px 25px var(--purple-glow);
+  }
+  .cashapp-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px var(--purple-glow);
+  }
+
+  .cashapp-copy {
+    display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center;
+  }
+
+  .cashapp-id-display {
+    color: var(--muted); font-size: 1.1rem;
+    background: rgba(0, 0, 0, 0.4); padding: 0.7rem 1.5rem;
+    border-radius: 8px; border: 1px solid var(--glass-border);
+    font-family: 'Space Grotesk', monospace; letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+
+  .copy-btn {
+    background: transparent; border: 1px solid var(--royal-purple);
+    color: var(--royal-purple); padding: 0.7rem 1.5rem;
+    border-radius: 8px; cursor: pointer; font-size: 0.9rem;
+    font-weight: 600; transition: all 0.3s;
+  }
+  .copy-btn:hover { background: var(--royal-purple); color: #fff; }
+  .copy-btn.copied { border-color: var(--ruby-red); color: var(--ruby-red); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 3rem 2rem;
+    border-top: 1px solid var(--glass-border);
+    color: var(--muted); font-size: 0.85rem;
+  }
+
+  footer .footer-brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 1rem; letter-spacing: 2px;
+    background: linear-gradient(90deg, var(--royal-purple), var(--ruby-red));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 0.5rem;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s, transform 0.8s;
+  }
+  .reveal.visible {
+    opacity: 1; transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+    .nav-links a { font-size: 0.8rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero h1 { font-size: 2.4rem; }
+    .hero p { font-size: 1rem; }
+    .services { grid-template-columns: 1fr; }
+    .process { grid-template-columns: 1fr; gap: 2rem; }
+    .cashapp-box { padding: 2rem; }
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 8rem 1.5rem 3rem; } .wrap h1 { font-family:'Space Grotesk',sans-serif; font-size: clamp(2rem,6vw,3.2rem); line-height:1.15; margin-bottom:1rem; }
+  .wrap h2 { font-family:'Space Grotesk',sans-serif; margin:2.5rem 0 .8rem; } .wrap p, .wrap li { color: var(--text); margin-bottom:.6rem; } .wrap ul, .wrap ol { padding-left:1.3rem; }
+  .wrap a:not([class]), footer a { color:#c9a0ff; } .lead { font-size:1.15rem; } .big { font-size:1.6rem; font-weight:700; }
+  .field { display:block; margin:1rem 0; } .field span { display:block; margin-bottom:.3rem; } .field input { width:100%; padding:.8rem; font-size:1rem; color:#fff; background:#1a1025; border:1px solid #6B3FA0; border-radius:10px; }
+  .nav-logo a, .card h3 a { color:inherit; text-decoration:none; } footer nav { position:static; background:none; border:0; backdrop-filter:none; justify-content:center; gap:1.2rem; flex-wrap:wrap; padding:1rem; width:auto; }
+  .order ol { text-align:left; max-width:560px; margin:0 auto 1.5rem; padding-left:1.3rem; } .order li { margin-bottom:.5rem; }
+  .wrap .btn-primary { display:inline-block; margin-top:.8rem; } .order ol { margin-top:1.2rem; } .cashapp-btn { text-align:center; }
+  .reveal { opacity:1; transform:none; transition:none; }   /* never hidden waiting for a script: on 2026-12-28 the prices and order box didn't show */
+  @media (prefers-reduced-motion: no-preference) { @supports (animation-timeline: view()) { .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; } } }
+  @keyframes rise { from { opacity:.35; transform:translateY(24px); } to { opacity:1; transform:none; } }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+<div class="bg-lines"></div>
+<nav>
+  <div class="nav-logo"><a href="../">WOLFLYFE</a></div>
+  <div class="nav-links"><a href="../#services">Services</a> <a href="#contact">Order</a></div>
+</nav>
+<main><div class="wrap"><h1>Craft pricing calculator</h1><p class="lead">Work out what to charge for something you make: materials, your time, overhead, profit and the shop's selling fee.</p>
+<form id="f" onsubmit="return false">
+<label class="field"><span>Materials for one item ($)</span><input id="m" type="number" min="0" step="0.01" inputmode="decimal" value="8"></label>
+<label class="field"><span>Hours to make one</span><input id="t" type="number" min="0" step="0.05" inputmode="decimal" value="1"></label>
+<label class="field"><span>Your hourly pay ($)</span><input id="w" type="number" min="0" step="0.5" inputmode="decimal" value="18"></label>
+<label class="field"><span>Overhead: tools, packaging, power (% of materials and time)</span><input id="o" type="number" min="0" step="1" inputmode="decimal" value="10"></label>
+<label class="field"><span>Profit (%)</span><input id="p" type="number" min="0" step="1" inputmode="decimal" value="20"></label>
+<label class="field"><span>Selling fees (% of the price; check your shop's own fee page)</span><input id="s" type="number" min="0" max="90" step="0.1" inputmode="decimal" value="10"></label>
+</form><p class="big" id="out" role="status" aria-live="polite"></p><p id="how"></p>
+<h2>How it works</h2><p>Cost = (materials + hours × hourly pay) + overhead. The price adds your profit, then is raised so that after the selling fee you still keep that amount.</p>
+<p>Need one made for your business? We build <a href="../services/custom-web-tools.html">custom calculators for a flat $250</a>.</p></div><section class="cta-section order" id="contact">
+  <div class="reveal">
+    <h2>Ready to order?</h2>
+    <p>Put your email address in the payment note so your files can reach you.</p>
+    <ol><li>Pick a service and send its price on Cash App.</li>
+      <li>In the payment note, write <strong>your email address</strong> and <strong>what you need</strong>. We can't deliver without both.</li>
+      <li>Your files come to that email address. One round of changes is included.</li></ol>
+    <div class="cashapp-box">
+      <a href="https://cash.app/$wolflyfe84" class="cashapp-btn" target="_blank" rel="noopener">Pay via Cash App →</a>
+      <div class="cashapp-copy">
+        <span class="cashapp-id-display" id="cashappId">$wolflyfe84</span>
+        <button class="copy-btn" id="copyBtn" onclick="copyCashApp()">📋 Copy Cash App ID</button>
+      </div>
+    </div>
+  </div>
+</section></main>
+<footer>
+  <div class="footer-brand">WOLFLYFE SERVICES</div>
+  <nav aria-label="Pages"><a href="../services/ai-image-generation.html">AI images</a> <a href="../services/copywriting.html">Copywriting</a> <a href="../services/market-research-reports.html">Research report</a> <a href="../services/custom-web-tools.html">Custom web tool</a> <a href="../tools/craft-pricing-calculator.html">Free pricing calculator</a></nav>
+  <p>Work is made by AI and checked before it's sent. © 2026 WolfLyfe Services, Jacksonville, Florida.</p>
+</footer>
+<script>
+function copyCashApp() {
+  const id = document.getElementById('cashappId').textContent;
+  navigator.clipboard.writeText(id).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copy ID';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    const range = document.createRange();
+    range.selectNode(document.getElementById('cashappId'));
+    window.getSelection().addRange(range);
+    document.execCommand('copy');
+    window.getSelection().removeAllRanges();
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copy ID';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script><script>
+(function(){var g=function(i){return parseFloat(document.getElementById(i).value)},d=function(n){return '$'+n.toFixed(2)};
+function go(){var m=g('m'),t=g('t'),w=g('w'),o=g('o'),p=g('p'),s=g('s'),out=document.getElementById('out'),how=document.getElementById('how');
+if([m,t,w,o,p,s].some(function(x){return !(x>=0)})||s>90){out.textContent='Fill in every box with a number of 0 or more (fees up to 90%).';how.textContent='';return}
+var c=(m+t*w)*(1+o/100),k=c*(1+p/100),r=k/(1-s/100);out.textContent='Charge '+d(r);how.textContent='Your cost is '+d(c)+'. The selling fee takes '+d(r-k)+' and you keep '+d(k-c)+' profit on top of your pay.'}
+document.getElementById('f').addEventListener('input',go);go()})();
+</script>
+</body>
+</html>
