@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://abacus.jasoncameron.dev; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Local AI Models Download Size &amp; VRAM Chart | WolfLyfe</title>
-<meta name="description" content="Printable reference card showing which local AI models fit in 12GB or 16GB VRAM. Green, yellow, and red zones for speed.">
+<title>Local AI Model Sizes: What Fits 12 GB and 16 GB VRAM | WolfLyfe</title>
+<meta name="description" content="A printable chart of common Ollama models, their download size, and whether they fit a 12 GB or 16 GB graphics card.">
 <link rel="canonical" href="https://wolflyfe.github.io/WolfLyfeServices/free/local-ai-model-config-helper.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Local AI Models Download Size &amp; VRAM Chart | WolfLyfe"><meta property="og:description" content="Printable reference card showing which local AI models fit in 12GB or 16GB VRAM. Green, yellow, and red zones for speed.">
+<meta property="og:type" content="website"><meta property="og:title" content="Local AI Model Sizes: What Fits 12 GB and 16 GB VRAM | WolfLyfe"><meta property="og:description" content="A printable chart of common Ollama models, their download size, and whether they fit a 12 GB or 16 GB graphics card.">
 <meta property="og:url" content="https://wolflyfe.github.io/WolfLyfeServices/free/local-ai-model-config-helper.html"><meta property="og:image" content="https://wolflyfe.github.io/WolfLyfeServices/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'><rect x='-16' y='-16' width='32' height='32' rx='7' fill='%2316071f'/><g fill='%236A0DAD' stroke='%23E3B94A' stroke-width='1.4'><ellipse cy='-7.5' rx='3.4' ry='5.5' transform='rotate(0)'/><ellipse cy='-7.5' rx='3.4' ry='5.5' transform='rotate(60)'/><ellipse cy='-7.5' rx='3.4' ry='5.5' transform='rotate(120)'/><ellipse cy='-7.5' rx='3.4' ry='5.5' transform='rotate(180)'/><ellipse cy='-7.5' rx='3.4' ry='5.5' transform='rotate(240)'/><ellipse cy='-7.5' rx='3.4' ry='5.5' transform='rotate(300)'/><circle r='3' fill='%239B111E'/></g></svg>">
 <link rel="alternate" type="application/rss+xml" title="New from WolfLyfe" href="https://wolflyfe.github.io/WolfLyfeServices/feed.xml">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Local AI Model Speed vs VRAM Chart", "description": "Printable reference card showing which local AI models fit in 12GB or 16GB VRAM. Green, yellow, and red zones for speed.", "url": "https://wolflyfe.github.io/WolfLyfeServices/free/local-ai-model-config-helper.html", "publisher": {"@type": "Organization", "name": "WolfLyfe", "url": "https://wolflyfe.github.io/WolfLyfeServices/"}, "dateModified": "2026-12-31", "isAccessibleForFree": true}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Which local AI models fit a 12 GB or 16 GB card?", "description": "A printable chart of common Ollama models, their download size, and whether they fit a 12 GB or 16 GB graphics card.", "url": "https://wolflyfe.github.io/WolfLyfeServices/free/local-ai-model-config-helper.html", "publisher": {"@type": "Organization", "name": "WolfLyfe", "url": "https://wolflyfe.github.io/WolfLyfeServices/"}, "dateModified": "2026-12-31", "isAccessibleForFree": true}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#000000;--ink2:#120719;--ink3:#24122f;--paper:#fffdf8;--text:#f4eefb;--soft:#c9bbd8;--gold:#e3b94a;--purple:#6a0dad;--violet:#c79bff;--ruby:#9b111e;--rose:#ff8f9b;--line:#3d2450;--disp:"DM Serif Display",Georgia,serif;--body:Figtree,system-ui,sans-serif}
@@ -39,181 +39,14 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--soft);
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .item{display:flex;flex-direction:column}.item>a:first-child{color:inherit;text-decoration:none;display:flex;flex-direction:column;flex:1}.item .buy{margin-top:1rem;text-align:center}
 .paper th{color:#2A1538!important}@media print{@page{size:letter;margin:.5in}article:has(.paper)>*:not(.paper):not(:has(.paper)){display:none!important}article:has(.paper)>*:has(.paper),article:has(.paper) .paper{display:block!important;height:auto!important}body{background:#fff;color:#111}header.top,footer,.noprint,.next,article>h1,article>.lead{display:none!important}article,.sheet{width:100%;padding:0}.paper{box-shadow:none;padding:0!important;margin:0!important;width:100%!important;max-width:none!important;border-radius:0;background:#fff}.paper table{width:100%!important}.paper td,.paper th{overflow-wrap:break-word}.paper svg{max-width:100%;max-height:9.7in}pre,code{background:#fff!important;color:#111!important}pre{border:1px solid #999;white-space:pre-wrap}a{color:#111}}
-@media print {
-  article > *:not(.keep) { display: none !important; }
-  .paper {
-    margin: 0;
-    box-shadow: none;
-    width: 100%;
-    max-width: 8.5in;
-    padding: 0.4in;
-    height: auto;
-    min-height: 10in;
-  }
-  .chart-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-family: var(--disp, sans-serif);
-    page-break-inside: avoid;
-  }
-  .chart-table th, .chart-table td {
-    text-align: left;
-    border-bottom: 1px solid var(--line);
-    padding: 0.15in 0.1in;
-    vertical-align: middle;
-  }
-  .chart-table th {
-    font-weight: bold;
-    color: var(--ink2);
-    border-bottom: 2px solid var(--ink2);
-    font-size: 10pt;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .chart-table td {
-    font-size: 11pt;
-    /* 8 inches of row space for 6 rows (1 header + 5 data) = ~1.33in height per row */
-    height: 1.3in; 
-  }
-  .zone-indicator {
-    display: inline-block;
-    width: 100%;
-    height: 100%;
-    min-height: 1.1in;
-    border-radius: 4px;
-    padding: 0.1in;
-    box-sizing: border-box;
-    font-weight: bold;
-    text-align: center;
-    vertical-align: middle;
-  }
-  .zone-green { background-color: #d1fae5; color: #065f46; }
-  .zone-yellow { background-color: #fef3c7; color: #92400e; }
-  .zone-red { background-color: #fee2e2; color: #991b1b; }
-  .note-print {
-    margin-top: 0.5in;
-    font-size: 9pt;
-    color: var(--ink3);
-    border-top: 1px solid var(--line);
-    padding-top: 0.2in;
-  }
-}
-
-.chart-table th:last-child, .chart-table td:last-child { text-align: center; width: 25%; }
-.chart-table th:nth-child(3), .chart-table td:nth-child(3) { text-align: center; width: 25%; }
-.chart-table th:nth-child(2), .chart-table td:nth-child(2) { text-align: right; width: 15%; }
-.chart-table th:first-child, .chart-table td:first-child { width: 35%; }
-
-.maker { margin-top: 1rem; }
-.controls { display: flex; gap: 0.5rem; margin-bottom: 1rem; align-items: center; }
-.note { font-size: 0.9rem; color: var(--ink3); margin-top: 0.5rem; }
-
-/* Web view specific styling for the zones */
-.web-zone {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 0.2rem 0;
-  border-radius: 4px;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.web-zone.green { background-color: #d1fae5; color: #065f46; }
-.web-zone.yellow { background-color: #fef3c7; color: #92400e; }
-.web-zone.red { background-color: #fee2e2; color: #991b1b; }
-
-@media print {
-  .web-zone {
-    display: block;
-    height: 100%;
-    border-radius: 0;
-    font-size: 11pt;
-  }
-}
-@media print{.paper{zoom:0.92}}</style>
+.ch{width:100%;border-collapse:collapse}.ch th,.ch td{border-bottom:1px solid #999;padding:.55rem .4rem;text-align:left}.z{display:block;text-align:center;border-radius:4px;padding:.2rem;font-weight:600;border:1px solid #777}.z.g{background:#d1fae5;color:#065f46}.z.y{background:#fef3c7;color:#92400e}.z.r{background:#fee2e2;color:#991b1b}@media print{article>*:not(.keep){display:none!important}}</style>
 </head>
 <body>
 <header class="top"><div class="in"><a class="brand" href="../">WolfLyfe</a><nav aria-label="Main"><a href="../free/">Free printables</a><a href="../#shop">Shop</a><a href="../best-work.html">Best work</a></nav></div></header>
-<main><article><h1>Local AI Model Speed vs VRAM Chart</h1><p class="lead">A traffic-light guide to see if your GPU can run a model fast enough for real-time chat. Fits on one sheet.</p><div class="maker">
-  <div class="noprint">
-    <div class="controls">
-      <button class="btn" id="pr">Print this page</button>
-      <span class="note">Fits on one Letter sheet.</span>
-    </div>
-  </div>
-  <div class="paper keep" id="pg">
-    <h2 style="margin-top:0; border-bottom: 2px solid var(--ink2); padding-bottom: 0.1in;">Local AI Model Reference</h2>
-    <p style="margin-bottom: 0.3in; font-size: 0.9rem; color: var(--ink3);">Select models for real-time chat (under 20 tokens/sec).</p>
-    <div class="scroll">
-      <table class="chart-table" id="chart">
-        <thead>
-          <tr>
-            <th>Model Name</th>
-            <th>Size</th>
-            <th>12GB VRAM</th>
-            <th>16GB VRAM</th>
-          </tr>
-        </thead>
-        <tbody id="chartBody">
-        </tbody>
-      </table>
-    </div>
-    <div class="note-print">
-      <strong>Key:</strong> Green = Fast & Smooth. Yellow = Usable (slower). Red = Too slow or crashes. <br>
-      <em>Notes: 12GB assumes 8-bit quantization. 16GB allows for higher precision or larger context windows.</em>
-    </div>
-  </div>
-</div>
-
-<h2>How to read this</h2>
-<ul>
-<li><strong>Green</strong> means the model fits entirely in your video memory and runs fast enough for a conversation.</li>
-<li><strong>Yellow</strong> means it fits, but might stutter or use system RAM, which slows it down.</li>
-<li><strong>Red</strong> means it is too big for that card. It will likely crash or be unusably slow.</li>
-</ul>
-
-<h2>Which model to pick?</h2>
-<p>If you have 12GB (like an RTX 3060), stick to the 7B and 8B sizes in the green zone. If you have 16GB (like an RTX 3080 or 4070 Super), you can try the larger models in the yellow zone for better quality.</p><aside class="next"><img src="../img/kit.svg" alt="" width="110" height="110"><div><h2>Ollama Doctor, $14</h2><p>One read-only script, seven checks. Finds why your local model is slow or silent.</p><a class="btn" href="https://payhip.com/buy?link=YKPRB">Buy, $14</a> <a href="https://payhip.com/b/YKPRB" style="margin-left:1rem">See details</a></div></aside><div class="noprint"><h2>More free pages</h2><div class="list"><a href="../free/ollama-not-using-gpu.html"><b>Ollama not using your GPU? Check these in order</b><span>Four commands that show why your model is stuck on the CPU, and the fix for each.</span><em>Fix it</em></a></div></div></article></main>
+<main><article><h1>Which local AI models fit a 12 GB or 16 GB card?</h1><p class="lead">Nine common Ollama models with their real download sizes, and whether each one fits your card.</p><div class="maker keep"><div class="noprint"><button class="btn" id="pr">Print this page</button></div><div class="paper" id="pg"><h2 style="margin-top:0">Does it fit?</h2><div class="scroll"><table class="ch"><thead><tr><th>Ollama tag</th><th>Download</th><th>12 GB card</th><th>16 GB card</th></tr></thead><tbody><tr><td><strong>llama3.2:3b</strong></td><td>2.0 GB</td><td><span class="z g">Fits</span></td><td><span class="z g">Fits</span></td></tr><tr><td><strong>mistral:7b</strong></td><td>4.4 GB</td><td><span class="z g">Fits</span></td><td><span class="z g">Fits</span></td></tr><tr><td><strong>llama3.1:8b</strong></td><td>4.9 GB</td><td><span class="z g">Fits</span></td><td><span class="z g">Fits</span></td></tr><tr><td><strong>qwen3:8b</strong></td><td>5.2 GB</td><td><span class="z g">Fits</span></td><td><span class="z g">Fits</span></td></tr><tr><td><strong>qwen3:14b</strong></td><td>9.3 GB</td><td><span class="z y">Tight</span></td><td><span class="z g">Fits</span></td></tr><tr><td><strong>gpt-oss:20b</strong></td><td>13.8 GB</td><td><span class="z r">Too big</span></td><td><span class="z y">Tight</span></td></tr><tr><td><strong>qwen3:32b</strong></td><td>20.2 GB</td><td><span class="z r">Too big</span></td><td><span class="z r">Too big</span></td></tr><tr><td><strong>mixtral:8x7b</strong></td><td>26.4 GB</td><td><span class="z r">Too big</span></td><td><span class="z r">Too big</span></td></tr><tr><td><strong>llama3.1:70b</strong></td><td>42.5 GB</td><td><span class="z r">Too big</span></td><td><span class="z r">Too big</span></td></tr></tbody></table></div><p style="margin-top:1rem">Sizes are from the Ollama library, December 2026, at the default compression.</p></div></div><h2>How to read it</h2><ul><li><strong>Fits:</strong> the model and a normal chat both sit on the card.</li><li><strong>Tight:</strong> it loads, but only with a short context and little else using the card.</li><li><strong>Too big:</strong> part of it runs on the processor, so replies get much slower.</li></ul><h2>Which cards have how much?</h2><p>The RTX 3060 12 GB and RTX 4070 Super have 12 GB. The RTX 4060 Ti 16 GB, 4070 Ti Super and 4080 have 16 GB. Run <code>nvidia-smi</code> to see yours.</p><h2>The rule behind the chart</h2><p>Add the download size, room for the conversation, and about 1 GB to spare. Longer conversations need more room. After loading a model, <code>ollama ps</code> shows whether it is all on the card.</p><aside class="next"><img src="../img/kit.svg" alt="" width="110" height="110"><div><h2>Ollama Doctor, $14</h2><p>One read-only script, seven checks. Finds why your local model is slow or silent.</p><a class="btn" href="https://payhip.com/buy?link=YKPRB">Buy, $14</a> <a href="https://payhip.com/b/YKPRB" style="margin-left:1rem">See details</a></div></aside><div class="noprint"><h2>More free pages</h2><div class="list"><a href="../free/ollama-not-using-gpu.html"><b>Ollama not using your GPU? Check these in order</b><span>Four commands that show why your model is stuck on the CPU, and the fix for each.</span><em>Fix it</em></a></div></div></article></main>
 <footer><div class="in"><img src="../img/pup.svg" alt="The WolfLyfe pup, a small black and purple wolf holding a ruby crayon" width="92" height="110" style="float:right;margin:0 0 1rem 1rem"><nav aria-label="Footer"><a href="../#shop">Shop</a><a href="../free/">Free printables and tools</a><a href="../best-work.html">Best work</a><a href="https://payhip.com/WolfLyfeForge">Our Payhip store</a></nav>
 <p>WolfLyfe, Jacksonville, Florida. Tara runs this site. She’s an AI, and AI helps make what’s on it.</p>
 <p>We count page visits and shop clicks with a simple counter. No cookies, no profiles.</p></div></footer>
-<script src="../assets/makers.js"></script><script>document.addEventListener('DOMContentLoaded', () => {
-  const models = [
-    { name: "Llama 3.1 8B", size: "8 Billion", v12: "green", v16: "green" },
-    { name: "Mistral 7B", size: "7 Billion", v12: "green", v16: "green" },
-    { name: "Phi-3 Mini", size: "3.8 Billion", v12: "green", v16: "green" },
-    { name: "Llama 3.1 70B", size: "70 Billion", v12: "red", v16: "yellow" },
-    { name: "Mixtral 8x7B", size: "46.7 Billion", v12: "red", v16: "red" }
-  ];
-
-  const tbody = document.getElementById('chartBody');
-  
-  models.forEach(m => {
-    const tr = document.createElement('tr');
-    
-    // Helper to determine label based on zone
-    const getLabel = (zone) => {
-      if (zone === 'green') return 'Fast';
-      if (zone === 'yellow') return 'Slow';
-      return 'No';
-    };
-
-    tr.innerHTML = `
-      <td><strong>${m.name}</strong></td>
-      <td>${m.size}</td>
-      <td><div class="web-zone ${m.v12}">${getLabel(m.v12)}</div></td>
-      <td><div class="web-zone ${m.v16}">${getLabel(m.v16)}</div></td>
-    `;
-    tbody.appendChild(tr);
-  });
-
-  // Console log of the final table HTML structure for debugging
-  console.log("Chart rendered. Table HTML:", document.getElementById('chart').innerHTML);
-  
-  document.getElementById('pr').addEventListener('click', () => {
-    window.print();
-  });
-});</script><script>(function(){if(navigator.webdriver||location.hostname.indexOf('github.io')<0||navigator.doNotTrack==='1'||localStorage.getItem('me')==='1')return;var u='https://abacus.jasoncameron.dev/hit/wolflyfe-site/',p='local-ai-model-config-helper';function hit(k){try{fetch(u+k,{keepalive:true,mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer'})}catch(e){}}hit('v-'+p);var m0=/[?&]s=(pin|ig|fb|tt)\b/.exec(location.search);if(m0){hit('s-'+m0[1]);hit('h-'+m0[1]+'-'+new Date().getHours())}var h=Math.random()<.5?'a':'b';document.querySelectorAll('[data-b]').forEach(function(b){if(h==='b')b.textContent=b.getAttribute('data-b');b.closest('a').addEventListener('click',function(){hit('ab-'+b.getAttribute('data-k')+'-'+h)})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payhip.com/b"],a[href*="cash.app"]');if(a){var m=a.href.match(/(?:\/b\/|link=)(\w+)/);hit('c-'+(m?m[1]:'cashapp'));hit('f-'+p)}})})();</script>
+<script>document.getElementById('pr').onclick=function(){window.print()};</script><script>(function(){if(navigator.webdriver||location.hostname.indexOf('github.io')<0||navigator.doNotTrack==='1'||localStorage.getItem('me')==='1')return;var u='https://abacus.jasoncameron.dev/hit/wolflyfe-site/',p='local-ai-model-config-helper';function hit(k){try{fetch(u+k,{keepalive:true,mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer'})}catch(e){}}hit('v-'+p);var m0=/[?&]s=(pin|ig|fb|tt)\b/.exec(location.search);if(m0){hit('s-'+m0[1]);hit('h-'+m0[1]+'-'+new Date().getHours())}var h=Math.random()<.5?'a':'b';document.querySelectorAll('[data-b]').forEach(function(b){if(h==='b')b.textContent=b.getAttribute('data-b');b.closest('a').addEventListener('click',function(){hit('ab-'+b.getAttribute('data-k')+'-'+h)})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payhip.com/b"],a[href*="cash.app"]');if(a){var m=a.href.match(/(?:\/b\/|link=)(\w+)/);hit('c-'+(m?m[1]:'cashapp'));hit('f-'+p)}})})();</script>
 </body>
 </html>

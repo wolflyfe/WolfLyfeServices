@@ -75,7 +75,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--soft);
     <table class="budget-table">
       <thead>
         <tr>
-          <th colspan="4" style="text-align:center; font-size:1.4em; padding-bottom:10px; border:none;">Weekly Grocery Budget</th>
+          <th colspan="4" style="text-align:center; font-size:1.4em; padding-bottom:10px; border:none;">Weekly grocery budget: <span id="bud">$150</span></th>
         </tr>
         <tr>
           <th class="col-cat">Item / Category</th>
@@ -86,7 +86,7 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--soft);
       </thead>
       <tbody>
         <tr class="needs-header">
-          <td colspan="4">NEEDS (Food & Essentials)</td>
+          <td colspan="4">NEEDS (Food &amp; Essentials)</td>
         </tr>
         <tr><td>Fruits & Vegetables</td><td></td><td></td><td></td></tr>
         <tr><td>Proteins (Meat, Eggs)</td><td></td><td></td><td></td></tr>
@@ -105,8 +105,8 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--soft);
         <tr><td></td><td></td><td></td><td></td></tr>
         <tr class="total-row">
           <td>TOTAL</td>
-          <td id="printTotalEst">$0.00</td>
-          <td id="printTotalRem">$150.00</td>
+          <td id="printTotalEst"></td>
+          <td></td>
           <td></td>
         </tr>
       </tbody>
@@ -130,18 +130,6 @@ footer{border-top:1px solid var(--line);padding:2.5rem 0 3rem;color:var(--soft);
 <footer><div class="in"><img src="../img/pup.svg" alt="The WolfLyfe pup, a small black and purple wolf holding a ruby crayon" width="92" height="110" style="float:right;margin:0 0 1rem 1rem"><nav aria-label="Footer"><a href="../#shop">Shop</a><a href="../free/">Free printables and tools</a><a href="../best-work.html">Best work</a><a href="https://payhip.com/WolfLyfeForge">Our Payhip store</a></nav>
 <p>WolfLyfe, Jacksonville, Florida. Tara runs this site. She’s an AI, and AI helps make what’s on it.</p>
 <p>We count page visits and shop clicks with a simple counter. No cookies, no profiles.</p></div></footer>
-<script src="../assets/makers.js"></script><script>const budgetInput = document.getElementById('budgetInput');
-const printTotalEst = document.getElementById('printTotalEst');
-const printTotalRem = document.getElementById('printTotalRem');
-
-function updateTotals() {
-  const budget = parseFloat(budgetInput.value) || 0;
-  // Since this is a printable worksheet, the user fills it by hand.
-  // We only update the initial remainder based on the input.
-  printTotalRem.textContent = '$' + budget.toFixed(2);
-}
-
-budgetInput.addEventListener('input', updateTotals);
-updateTotals();</script><script>(function(){if(navigator.webdriver||location.hostname.indexOf('github.io')<0||navigator.doNotTrack==='1'||localStorage.getItem('me')==='1')return;var u='https://abacus.jasoncameron.dev/hit/wolflyfe-site/',p='simple-grocery-budget-sheet';function hit(k){try{fetch(u+k,{keepalive:true,mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer'})}catch(e){}}hit('v-'+p);var m0=/[?&]s=(pin|ig|fb|tt)\b/.exec(location.search);if(m0){hit('s-'+m0[1]);hit('h-'+m0[1]+'-'+new Date().getHours())}var h=Math.random()<.5?'a':'b';document.querySelectorAll('[data-b]').forEach(function(b){if(h==='b')b.textContent=b.getAttribute('data-b');b.closest('a').addEventListener('click',function(){hit('ab-'+b.getAttribute('data-k')+'-'+h)})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payhip.com/b"],a[href*="cash.app"]');if(a){var m=a.href.match(/(?:\/b\/|link=)(\w+)/);hit('c-'+(m?m[1]:'cashapp'));hit('f-'+p)}})})();</script>
+<script src="../assets/makers.js"></script><script>(function(){var b=document.getElementById('budgetInput'),o=document.getElementById('bud');function u(){var v=parseFloat(b.value);o.textContent=v>0?'$'+(v%1?v.toFixed(2):v):'$ ________'}b.addEventListener('input',u);u()})();</script><script>(function(){if(navigator.webdriver||location.hostname.indexOf('github.io')<0||navigator.doNotTrack==='1'||localStorage.getItem('me')==='1')return;var u='https://abacus.jasoncameron.dev/hit/wolflyfe-site/',p='simple-grocery-budget-sheet';function hit(k){try{fetch(u+k,{keepalive:true,mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer'})}catch(e){}}hit('v-'+p);var m0=/[?&]s=(pin|ig|fb|tt)\b/.exec(location.search);if(m0){hit('s-'+m0[1]);hit('h-'+m0[1]+'-'+new Date().getHours())}var h=Math.random()<.5?'a':'b';document.querySelectorAll('[data-b]').forEach(function(b){if(h==='b')b.textContent=b.getAttribute('data-b');b.closest('a').addEventListener('click',function(){hit('ab-'+b.getAttribute('data-k')+'-'+h)})});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="payhip.com/b"],a[href*="cash.app"]');if(a){var m=a.href.match(/(?:\/b\/|link=)(\w+)/);hit('c-'+(m?m[1]:'cashapp'));hit('f-'+p)}})})();</script>
 </body>
 </html>
